@@ -1,0 +1,5 @@
+/Users/remote/Documents/Учеба/ООП/3 лаба/lab32/build/Desktop_arm_darwin_generic_mach_o_64bit_Debug/CMakeFiles/Lab3MVC.dir
+/Users/remote/Documents/Учеба/ООП/3 лаба/lab32/build/Desktop_arm_darwin_generic_mach_o_64bit_Debug/CMakeFiles/edit_cache.dir
+/Users/remote/Documents/Учеба/ООП/3 лаба/lab32/build/Desktop_arm_darwin_generic_mach_o_64bit_Debug/CMakeFiles/rebuild_cache.dir
+/Users/remote/Documents/Учеба/ООП/3 лаба/lab32/build/Desktop_arm_darwin_generic_mach_o_64bit_Debug/CMakeFiles/Lab3MVC_autogen_timestamp_deps.dir
+/Users/remote/Documents/Учеба/ООП/3 лаба/lab32/build/Desktop_arm_darwin_generic_mach_o_64bit_Debug/CMakeFiles/Lab3MVC_autogen.dir

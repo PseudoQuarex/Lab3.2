@@ -11,7 +11,6 @@
 #include <QSpinBox>
 
 namespace {
-// крупная подпись над столбцами ("A", "<=", "B" ...)
 QLabel *createBigLabel(const QString &text, QWidget *parent)
 {
     QLabel *label = new QLabel(text, parent);
@@ -31,8 +30,6 @@ Widget::Widget(NumbersModel &model, QWidget *parent)
 {
     setWindowTitle("Lab 3.2 - MVC");
 
-    // Макет как в методичке: сверху "A <= B <= C", под каждой буквой столбец
-    // из поля ввода, счётчика и ползунка.
     QGridLayout *layout = new QGridLayout(this);
     layout->setContentsMargins(24, 12, 24, 24);
     layout->setHorizontalSpacing(12);
@@ -45,7 +42,6 @@ Widget::Widget(NumbersModel &model, QWidget *parent)
     layout->addWidget(createBigLabel("<=", this), 0, 1);
     layout->addWidget(createBigLabel("<=", this), 0, 3);
 
-    // три основных столбца одинаковой ширины, столбцы со знаками "<=" узкие
     layout->setColumnStretch(0, 1);
     layout->setColumnStretch(2, 1);
     layout->setColumnStretch(4, 1);
@@ -53,27 +49,22 @@ Widget::Widget(NumbersModel &model, QWidget *parent)
     layout->setColumnMinimumWidth(2, 130);
     layout->setColumnMinimumWidth(4, 130);
 
-    // подписываемся на модель и один раз показываем её начальное состояние
     connect(&m_model, &NumbersModel::changed, this, &Widget::onModelChanged);
     showValues();
 }
 
 void Widget::createColumn(QGridLayout *layout, int index, const QString &title)
 {
-    const int column = index * 2;   // между столбцами оставлено место под "<="
+    const int column = index * 2;
 
     Row &row = m_rows[index];
     row.edit = new QLineEdit(this);
     row.spin = new QSpinBox(this);
     row.slider = new QSlider(Qt::Horizontal, this);
 
-    // пределы берутся из модели: сама форма их не хранит
     row.spin->setRange(m_model.minValue(), m_model.maxValue());
     row.slider->setRange(m_model.minValue(), m_model.maxValue());
-    // значение из spinbox отправляется по Enter или уходу фокуса,
-    // а не после каждой набранной цифры
     row.spin->setKeyboardTracking(false);
-    // деления под ползунком, как в макете
     row.slider->setTickPosition(QSlider::TicksBelow);
     row.slider->setTickInterval(10);
 
@@ -82,7 +73,6 @@ void Widget::createColumn(QGridLayout *layout, int index, const QString &title)
     layout->addWidget(row.spin, 2, column);
     layout->addWidget(row.slider, 3, column);
 
-    // любая правка уходит в модель
     connect(row.edit, &QLineEdit::editingFinished, this,
             [this, index]() { onLineEditFinished(index); });
     connect(row.spin, QOverload<int>::of(&QSpinBox::valueChanged), this,
@@ -95,14 +85,12 @@ void Widget::onLineEditFinished(int index)
 {
     const QString text = m_rows[index].edit->text().trimmed();
 
-    // уход фокуса без изменений: делать ничего не нужно
     if (text == QString::number(modelValue(index)))
         return;
 
     bool ok = false;
     const int value = text.toInt(&ok);
     if (!ok) {
-        // пустое поле или не число: возвращаем значение из модели
         showValues();
         return;
     }
@@ -119,9 +107,6 @@ void Widget::applyEdit(int index, int value)
     case 2: m_model.setC(value); break;
     }
 
-    // Если модель отвергла или скорректировала правку так, что её значения не
-    // изменились, уведомления не будет, а в поле осталось то, что ввёл пользователь.
-    // Тогда возвращаем в компоненты то, что реально хранится в модели.
     if (!m_signalReceived)
         showValues();
 }
@@ -149,7 +134,6 @@ void Widget::showValues()
     for (int i = 0; i < 3; ++i) {
         const int value = modelValue(i);
 
-        // блокируем сигналы компонентов, чтобы обновление не вызывало новые правки
         QSignalBlocker b1(m_rows[i].edit);
         QSignalBlocker b2(m_rows[i].spin);
         QSignalBlocker b3(m_rows[i].slider);

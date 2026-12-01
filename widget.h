@@ -38,4 +38,4 @@ private:
     bool m_signalReceived;
 };
 
-#endif // WIDGET_H
+#endif

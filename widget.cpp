@@ -53,8 +53,7 @@ Widget::Widget(NumbersModel &model, QWidget *parent)
     showValues();
 }
 
-void Widget::createColumn(QGridLayout *layout, int index, const QString &title)
-{
+void Widget::createColumn(QGridLayout *layout, int index, const QString &title) {
     const int column = index * 2;
 
     Row &row = m_rows[index];

@@ -63,8 +63,7 @@ int NumbersModel::clampToRange(int value) const
     return value;
 }
 
-void NumbersModel::load()
-{
+void NumbersModel::load() {
     QSettings settings;
     int a = clampToRange(settings.value("A", m_a).toInt());
     int b = clampToRange(settings.value("B", m_b).toInt());

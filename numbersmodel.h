@@ -41,4 +41,4 @@ private:
     int m_c;
 };
 
-#endif // NUMBERSMODEL_H
+#endif
